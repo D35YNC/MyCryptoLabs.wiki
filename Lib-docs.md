@@ -1,6 +1,3 @@
-# Собственно док
-
-
 ## Encoding
 
 `MyCryptoLib::Base64`  
