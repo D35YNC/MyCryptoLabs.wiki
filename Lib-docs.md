@@ -3,77 +3,64 @@
 
 ## Encoding
 
-`MyCryptoLib::Base64`
-Кодирование:  
- - `static std::string b64Encode(const std::vector<uint8_t> &data);`
- - [Дописать перегрузку]
-Декодирование:  
- - `static std::vector<uint8_t> b64Decode(const std::string &data);`
-Для `MyCryptoLib::Base32` - методы аналогичны, но с префиксом `b32` вместо `b64`.  
+`MyCryptoLib::Base64`  
+`static std::string b64Encode(const std::vector<uint8_t> &data);`  
+`static std::vector<uint8_t> b64Decode(const std::string &data);`  
+Кодирование в- и декодирование из- Base64 соответственно.  
+Для `MyCryptoLib::Base32` - методы аналогичны, но с префиксом `b32` вместо `b64`. Методы статические, поэтому создания объекта класса не требуют  
 
 
-`MyCryptoLib::PKCSBase`
-Базовый класс для PKCS_X
- - Обеспечивает доступ к данным, которые хранятся внутри "PKCS-структуры", извне по индексу:
-`std::vector<uint8_t> getField(int __index) const`
-// ps индекс ВоЗмОжНо будет заменен OID'ом
-// пока не осилил нормальный ASN.1 и тп фигню =)
- - Обеспечивает конвертацию объекта в байты
-`std::vector<uint8_t> toBytes() const`
- - Обеспечивает конвертацию объекта в PEM структуру
-`std::vector<uint8_t> toPem() const`
-// От настоящего PEM тут только название, заголовки "-----BEGIN PRIVATE...", и B64Encode-данные внутри =)
+`MyCryptoLib::PKCSBase`  
+Базовый класс для PKCS_X  
+ - Обеспечивает доступ к данным, которые хранятся внутри "PKCS-структуры", извне по индексу:  
+`std::vector<uint8_t> getField(int __index) const`  
+// ps индекс ВоЗмОжНо будет заменен OID'ом  
+// пока не осилил нормальный ASN.1 и тп фигню =)  
+ - Обеспечивает конвертацию объекта в байты  
+`std::vector<uint8_t> toBytes() const`  
+ - Обеспечивает конвертацию объекта в PEM структуру  
+`std::vector<uint8_t> toPem() const`  
+// От настоящего PEM тут только название, заголовки "-----BEGIN PRIVATE...", и B64Encode-данные внутри =)  
 
-`MyCryptoLib::PKCS7`
-`MyCryptoLib::PKCS8/12`
-`MyCryptoLib::CAdES`
+`MyCryptoLib::PKCS7`  
+`MyCryptoLib::PKCS8/12`  
+`MyCryptoLib::CAdES`  
 
 ## Hash
 
-`MyCryptoLib::HashBase`
+`MyCryptoLib::HashBase`  
 Базовый класс для всех хэш-функций
 
-#### `MyCryptoLib::SHA256/512`
-BASED ON `HashBase` Abstract Class  
-Вычисление дайджеста:  
- - `void update(const std::vector<uint8_t>&) override;` + 2 overloads - Update digest
- - `OvErLoAd`
+`MyCryptoLib::SHA256/512`  
+Реализует хэш-функции SHA256 и SHA512 согласно FIPS 180-4  
 
-Вывод:  
- - `std::string hexDigest();` (from IHash) - gets digest
- - `mOr3`
+`MyCryptoLib::Streebog`  
+Реализует хэш-функцию "Стрибог" согласно ГОСТ Р34.11-2012  
+Из-за особенностей вычисления 256-битного дайджеста у Стрибога предусмотрен метод установки размера дайджеста вручную - `void setMode(int digestSize);`  
 
-#### `MyCryptoLib::Streebog`
-BASED ON `IHash` Abstract Class  
-`void setMode(int digestSize);` - Устанавливает размер дайджеста  
-Остальное аналогично SHA(т.е согласно интерфейсу)  
 
-#### `MyCryptoLib::HMAC`
-Конструктор:  
- - `HMAC(IHash *hashAlgorythm);` - HMAC init
+`MyCryptoLib::HMAC`  
+Инициализация HMAC с хэш-функцией - `HMAC(IHash *hashAlgorythm);`  
+Создание дайджеста HMAC - `void create(const std::vector<uint8_t>&, const Key&);`  
+Вывод в качестве шеснадцатеричной строки - `std::string hex();`
 
-Вычисление HMAC:
- - `void create(const std::vector<uint8_t>&, const Key&);` + 1 overload - create HMAC
-
-Вывод:  
- - `std::string hex();` - HMAC output
 
 ## Public Key
 
-#### `MyCryptoLib::RSA`
+`MyCryptoLib::RSA`
 InPrOgReSs  
 
-#### `MyCryptoLib::ElGamal`
+`MyCryptoLib::RSAKey`  
 InPrOgReSs  
 
-#### `MyCryptoLib::RSAKey`
+`MyCryptoLib::ElGamal`  
 InPrOgReSs  
 
-#### `MyCryptoLib::ElGamalKey`
+`MyCryptoLib::ElGamalKey`  
 InPrOgReSs  
 
 ## Symmetric Key
 
-#### `MyCryptoLib::Key`
+`MyCryptoLib::Key`  
 По факту это обертка над вектором байт :trollface:  
 InPrOgReSs  
