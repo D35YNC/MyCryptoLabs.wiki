@@ -5,7 +5,7 @@
 ### Структура библиотеки:
 
 ```bash
-├── [encoding](https://github.com/D35YNC/MyCryptoLabs/wiki/Lib-docs#encoding)
+├── encoding
 │   ├── base32.h
 │   ├── base64.h
 │   ├── cades.cpp
